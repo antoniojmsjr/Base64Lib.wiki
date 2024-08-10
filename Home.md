@@ -12,7 +12,7 @@ Implementado na linguagem Delphi, utiliza o conceito de [fluent interface](https
 
 Desenvolvida especificamente para ambientes Delphi, esta biblioteca oferece uma interface simples e intuitiva, facilitando a codificação e decodificação em Base64, desde a manipulação de strings até a conversão de **tipos complexos**.
 
-#### Tipos complexos:
+#### Tipos complexos
 
 * `Base64`: É uma forma de codificação que permite representar dados binários usando um conjunto de caracteres seguros, tornando-os adequados para transmissão. É amplamente utilizado em aplicações que lidam com transferência de dados, como em e-mails ou em URLs, para garantir que os dados permaneçam intactos e sem erros durante a transmissão.
 
@@ -23,3 +23,18 @@ As imagens armazenadas em um objeto TBitmap podem ser exibidas em componentes vi
 * `Stream`: É uma classe que representa um fluxo genérico de dados, permitindo a leitura e escrita de bytes sequenciais. É uma parte central do sistema de I/O do Delphi, oferecendo uma base flexível para manipulação de fluxos de dados em várias formas.
   
 * `Bytes`: É um tipo de dado dinâmico que representa um array de bytes. Ele é frequentemente utilizado para armazenar e manipular sequências de dados binários, como arquivos, fluxos de dados, ou buffers em operações de I/O. Sua natureza de array dinâmico permite que ele seja dimensionado conforme necessário, tornando-o uma escolha comum para operações de buffer e manipulação de dados em uma variedade de contextos, desde I/O até processamento de dados em memória.
+
+#### Estrutura da biblioteca
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/a61abe95-f931-44ca-be7d-10153f17b65b">
+    <img alt="IPGeolocation" height="300" width="800" src="https://github.com/user-attachments/assets/a61abe95-f931-44ca-be7d-10153f17b65b">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/538a4d75-ff37-473f-8406-1beeaa4b603a">
+    <img alt="IPGeolocation" height="300" width="900" src="https://github.com/user-attachments/assets/538a4d75-ff37-473f-8406-1beeaa4b603a">
+  </a>
+</p>
+
