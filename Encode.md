@@ -60,7 +60,30 @@ begin
   lEncode := TBase64Lib
     .Build
       .Encode
-        .File('C:\Base64Lib.pdf');
+        .&File('C:\Base64Lib.pdf');
+
+  lBase64 := lEncode.AsString;
+  lBase64Size := lEncode.Size;
+  lBase64MD5 := lEncode.MD5;
+end;
+```
+#### Bitmap >> Base64
+
+```pascal
+var
+  lBitmap: TBitmap;
+  lEncode: IEncodeParse;
+  lBase64: string;
+  lBase64Size: Int64;
+  lBase64MD5: string;
+begin
+  lBitmap := TBitmap(Timage.Picture.Graphic); //VCL
+  lBitmap := Timage.Bitmap; //FMX 
+
+  lEncode := TBase64Lib
+    .Build
+      .Encode
+        .Bitmap(lBitmap);
 
   lBase64 := lEncode.AsString;
   lBase64Size := lEncode.Size;
