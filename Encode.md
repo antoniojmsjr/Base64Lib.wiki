@@ -1,5 +1,5 @@
 O processo de **codificação** de dados para Base64 transforma dados (texto, imagem, arquivos e etc.) em uma sequência de caracteres **ASCII**, que pode ser transmitido ou armazenado.
-Este processo é amplamente utilizado para codificar dados binários de forma que possam ser facilmente manipulados em ambientes textuais, como na transmissão de dados via e-mail ou via API.
+Este processo é amplamente utilizado para codificar dados binários de forma que possam ser facilmente manipulados em ambientes textuais, como na transmissão de dados via e-mail, HTML e API's.
 
 ## Uso da biblioteca
 
