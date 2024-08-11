@@ -55,3 +55,94 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
+#### Base64 >> File
+
+```pascal
+var
+  lDecode: IDecodeParse;
+  lText: string;
+  lSize: Int64;
+  lMD5: string;
+begin
+  lDecode := TBase64Lib
+    .Build
+      .Decode
+        .&File('C:\Base64.txt');
+
+  lText := lDecode.AsString;
+  lSize := lDecode.Size;
+  lMD5 := lDecode.MD5;
+end;
+```
+#### Base64 >> Bitmap
+
+```pascal
+var
+  lDecode: IDecodeParse;
+  lBitmapStream: TStream; // FMX
+  lBitmap: TBitmap;
+  lItem: TCustomBitmapItem; // FMX
+  lRect: TRect; // FMX
+  lSize: Int64;
+  lMD5: string;
+begin
+  lDecode := TBase64Lib
+    .Build
+      .Decode
+        .Text('QmFzZTY0TGli');
+  lBitmap := lDecode.AsBitmap;
+
+  // VCL
+  try
+    TImage.Picture.Assign(nil);
+    TImage.Picture.Assign(lBitmap);
+  finally
+    lBitmap.Free;
+  end;
+
+  // FMX
+  lBitmap := nil;
+  try
+    // DECODE
+    lBitmap := TBase64Lib
+    .Build
+      .Decode
+        .&File(lFileBase64).AsBitmap;
+
+    lRect := TRect.Create(TPoint.Zero);
+    lRect.Left := 0;
+    lRect.Top := 0;
+    lRect.Width := lBitmap.Bounds.Width;
+    lRect.Height := lBitmap.Bounds.Height;
+
+    TImage.MultiResBitmap.Clear;
+    lItem := TImage.MultiResBitmap.ItemByScale(1, False, True);
+    lItem.Bitmap.Width := lBitmap.Bounds.Width;
+    lItem.Bitmap.Height  := lBitmap.Bounds.Height;
+    lItem.Bitmap.CopyFromBitmap(lBitmap, lRect, 0, 0);
+  finally
+    lBitmap.Free;
+  end;
+ 
+  OU
+
+  // FMX
+  try
+    // DECODE
+    lBitmapStream := TBase64Lib
+      .Build
+        .Decode
+          .Text(lFileBase64).AsStream;
+
+    // SET BITMAP
+    TImage.MultiResBitmap.Clear;
+    lItem := TImage.MultiResBitmap.ItemByScale(1, False, True);
+    lItem.Bitmap.LoadFromStream(lBitmapStream);
+  finally
+    lBitmap.Free;
+  end;
+
+  lSize := lDecode.Size;
+  lMD5 := lDecode.MD5;
+end;
+```
