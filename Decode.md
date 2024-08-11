@@ -82,7 +82,7 @@ end;
 ```pascal
 var
   lDecode: IDecodeParse;
-  lBitmapStream: TStream; // FMX
+  lBitmapStream: TStream;
   lBitmap: TBitmap;
   lItem: TCustomBitmapItem; // FMX
   lRect: TRect; // FMX
@@ -93,19 +93,25 @@ begin
     .Build
       .Decode
         .Text('QmFzZTY0TGli');
-  lBitmap := lDecode.AsBitmap;
+
+  if not Assigned(lDecode) then
+    Exit;
   
   // VCL
+  lBitmap := nil;
   try
+    lBitmap := lDecode.AsBitmap;
+    
     TImage.Picture.Assign(nil);
     TImage.Picture.Assign(lBitmap);
   finally
     lBitmap.Free;
   end;
 
+  // FMX
+  lBitmap := nil;
   try
-    if not Assigned(lDecode) then
-      Exit;
+    lBitmap := lDecode.AsBitmap;
 
     lRect := TRect.Create(TPoint.Zero);
     lRect.Left := 0;
@@ -113,31 +119,26 @@ begin
     lRect.Width := lBitmap.Bounds.Width;
     lRect.Height := lBitmap.Bounds.Height;
 
-    TImage.MultiResBitmap.Clear;
-    lItem := TImage.MultiResBitmap.ItemByScale(1, False, True);
+    imgFileBase64ToBitmap.MultiResBitmap.Clear;
+    lItem := imgFileBase64ToBitmap.MultiResBitmap.ItemByScale(1, False, True);
     lItem.Bitmap.Width := lBitmap.Bounds.Width;
     lItem.Bitmap.Height  := lBitmap.Bounds.Height;
     lItem.Bitmap.CopyFromBitmap(lBitmap, lRect, 0, 0);
   finally
     lBitmap.Free;
   end;
- 
+
   OU
 
-  // FMX
+  lBitmapStream := nil;
   try
-    // DECODE
-    lBitmapStream := TBase64Lib
-      .Build
-        .Decode
-          .Text(lFileBase64).AsStream;
+    lBitmapStream := lDecode.AsStream;
 
-    // SET BITMAP
-    TImage.MultiResBitmap.Clear;
-    lItem := TImage.MultiResBitmap.ItemByScale(1, False, True);
+    imgFileBase64ToBitmap.MultiResBitmap.Clear;
+    lItem := imgFileBase64ToBitmap.MultiResBitmap.ItemByScale(1, False, True);
     lItem.Bitmap.LoadFromStream(lBitmapStream);
   finally
-    lBitmap.Free;
+    lBitmapStream.Free;
   end;
 
   lSize := lDecode.Size;
