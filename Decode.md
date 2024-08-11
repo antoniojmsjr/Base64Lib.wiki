@@ -130,6 +130,7 @@ begin
 
   OU
 
+  // FMX
   lBitmapStream := nil;
   try
     lBitmapStream := lDecode.AsStream;
