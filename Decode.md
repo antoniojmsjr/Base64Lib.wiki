@@ -68,7 +68,10 @@ begin
     .Build
       .Decode
         .&File('C:\Base64.txt');
-
+  
+  if not Assigned(lDecode) then
+    Exit;
+  
   lText := lDecode.AsString;
   lSize := lDecode.Size;
   lMD5 := lDecode.MD5;
@@ -91,7 +94,7 @@ begin
       .Decode
         .Text('QmFzZTY0TGli');
   lBitmap := lDecode.AsBitmap;
-
+  
   // VCL
   try
     TImage.Picture.Assign(nil);
@@ -100,14 +103,9 @@ begin
     lBitmap.Free;
   end;
 
-  // FMX
-  lBitmap := nil;
   try
-    // DECODE
-    lBitmap := TBase64Lib
-    .Build
-      .Decode
-        .&File(lFileBase64).AsBitmap;
+    if not Assigned(lDecode) then
+      Exit;
 
     lRect := TRect.Create(TPoint.Zero);
     lRect.Left := 0;
