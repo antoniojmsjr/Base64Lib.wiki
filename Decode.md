@@ -146,3 +146,4 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
+[:arrow_up:](https://github.com/antoniojmsjr/Base64Lib/wiki/Decode#uso-da-biblioteca)
