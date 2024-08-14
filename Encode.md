@@ -91,4 +91,4 @@ begin
 end;
 ```
 
-[:arrow_up: Ir para o Topo](https://github.com/antoniojmsjr/Base64Lib/wiki/Encode#uso-da-biblioteca)
+[ :arrow_up: ](https://github.com/antoniojmsjr/Base64Lib/wiki/Encode#uso-da-biblioteca)
