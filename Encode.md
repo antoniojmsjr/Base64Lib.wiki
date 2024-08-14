@@ -90,3 +90,5 @@ begin
   lBase64MD5 := lEncode.MD5;
 end;
 ```
+
+[:arrow_up: Ir para o Topo](https://github.com/antoniojmsjr/Base64Lib/wiki/Encode#uso-da-biblioteca)
