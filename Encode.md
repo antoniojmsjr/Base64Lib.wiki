@@ -72,27 +72,23 @@ end;
 
 ```delphi
 var
-  lBitmap: TBitmap;
-  lPicture: TPicture;
   lEncode: IEncodeParse;
   lBase64: string;
   lBase64Size: Int64;
   lBase64MD5: string;
 begin
-  lPicture:= Timage.Picture; //VCL
-  lBitmap := Timage.Bitmap; //FMX 
 
   // VCL
   lEncode := TBase64Lib
     .Build
       .Encode
-        .Bitmap(lPicture);
+        .Bitmap(Timage.Picture);
 
   // FMX
   lEncode := TBase64Lib
     .Build
       .Encode
-        .Bitmap(lBitmap);
+        .Bitmap(Timage.Bitmap);
 
   lBase64 := lEncode.AsString;
   lBase64Size := lEncode.Size;
