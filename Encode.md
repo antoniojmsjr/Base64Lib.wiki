@@ -7,7 +7,7 @@ Este processo é amplamente utilizado para codificar dados binários de forma qu
 Uses
   Base64Lib;
 ```
-#### Texto >> Base64
+#### Text >> Base64
 
 ```delphi
 var
