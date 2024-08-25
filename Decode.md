@@ -7,7 +7,7 @@ Uses
   Base64Lib;
 ```
 
-#### Base64 >> Texto
+#### Base64 >> Text
 
 ```delphi
 var
