@@ -6,6 +6,7 @@ O processo de **decodificação** do formato Base64, é o processo inverso da co
 Uses
   Base64Lib;
 ```
+
 #### Base64 >> Texto
 
 ```delphi
@@ -28,6 +29,7 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
+
 #### Base64 >> Stream
 
 ```delphi
@@ -55,6 +57,7 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
+
 #### Base64 >> File
 
 ```delphi
@@ -77,7 +80,6 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
-#### Base64 >> Image
 
 #### VCL
 
@@ -98,8 +100,8 @@ begin
 
   lPicture := lDecode.AsPicture;
   try   
-    TImage1.Picture.Assign(nil);
-    TImage1.Picture.Assign(lPicture);
+    Image1.Picture.Assign(nil);
+    Image1.Picture.Assign(lPicture);
   finally
     lPicture.Free;
   end;
@@ -119,7 +121,6 @@ var
   lRect: TRect; // FMX
   lSize: Int64;
   lMD5: string;
-  lBitmap := nil;
 begin
   lDecode := TBase64Lib
     .Build
@@ -137,8 +138,8 @@ begin
     lRect.Width := lBitmap.Bounds.Width;
     lRect.Height := lBitmap.Bounds.Height;
 
-    TImage1.MultiResBitmap.Clear;
-    lItem := TImage1.MultiResBitmap.ItemByScale(1, False, True);
+    Image1.MultiResBitmap.Clear;
+    lItem := Image1.MultiResBitmap.ItemByScale(1, False, True);
     lItem.Bitmap.Width := lBitmap.Bounds.Width;
     lItem.Bitmap.Height  := lBitmap.Bounds.Height;
     lItem.Bitmap.CopyFromBitmap(lBitmap, lRect, 0, 0);
@@ -150,8 +151,8 @@ begin
 
   lBitmapStream := lDecode.AsStream;
   try
-    TImage1.MultiResBitmap.Clear;
-    lItem := TImage1.MultiResBitmap.ItemByScale(1, False, True);
+    Image1.MultiResBitmap.Clear;
+    lItem := Image1.MultiResBitmap.ItemByScale(1, False, True);
     lItem.Bitmap.LoadFromStream(lBitmapStream);
   finally
     lBitmapStream.Free;
@@ -161,4 +162,5 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
+
 [:arrow_up:](https://github.com/antoniojmsjr/Base64Lib/wiki/Decode#uso-da-biblioteca)
