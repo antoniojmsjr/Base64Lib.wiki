@@ -109,8 +109,8 @@ begin
 end;
 ```
 
-```delphi
 #### FMX
+```delphi
 var
   lDecode: IDecodeParse;
   lBitmapStream: TStream;
