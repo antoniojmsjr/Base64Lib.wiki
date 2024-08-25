@@ -1,5 +1,3 @@
-## Funcionalidades extras
-
 `TUtilsImage.DetectImage`: Função utilizada para identificar o tipo de uma imagem.   
 `TUtilsImage.DetectMIMETypes`: Função utilizada para identificar o MIMETypes de uma imagem.
 
