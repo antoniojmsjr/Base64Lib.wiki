@@ -2,13 +2,13 @@ O processo de **decodificação** do formato Base64, é o processo inverso da co
 
 ## Uso da biblioteca
 
-```pascal
+```delphi
 Uses
   Base64Lib;
 ```
 #### Base64 >> Texto
 
-```pascal
+```delphi
 var
   lDecode: IDecodeParse;
   lText: string;
@@ -30,7 +30,7 @@ end;
 ```
 #### Base64 >> Stream
 
-```pascal
+```delphi
 var
   lBase64Stream: TStringStream;
   lResultStream: TStringStream;
@@ -57,7 +57,7 @@ end;
 ```
 #### Base64 >> File
 
-```pascal
+```delphi
 var
   lDecode: IDecodeParse;
   lText: string;
@@ -77,13 +77,14 @@ begin
   lMD5 := lDecode.MD5;
 end;
 ```
-#### Base64 >> Bitmap
+#### Base64 >> Image
 
-```pascal
+```delphi
 var
   lDecode: IDecodeParse;
   lBitmapStream: TStream;
   lBitmap: TBitmap;
+  lPicture: TPicture;
   lItem: TCustomBitmapItem; // FMX - Unit FMX.MultiResBitmap
   lRect: TRect; // FMX
   lSize: Int64;
@@ -98,14 +99,14 @@ begin
     Exit;
   
   // VCL
-  lBitmap := nil;
+  lPicture := nil;
   try
-    lBitmap := lDecode.AsBitmap;
+    lPicture := lDecode.AsPicture;
     
     TImage.Picture.Assign(nil);
-    TImage.Picture.Assign(lBitmap);
+    TImage.Picture.Assign(lPicture);
   finally
-    lBitmap.Free;
+    lPicture.Free;
   end;
 
   // FMX
