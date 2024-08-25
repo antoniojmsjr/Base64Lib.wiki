@@ -68,7 +68,7 @@ begin
 end;
 ```
 
-#### Imaga >> Base64
+#### Image >> Base64
 
 ```delphi
 var
