@@ -3,13 +3,13 @@ Este processo é amplamente utilizado para codificar dados binários de forma qu
 
 ## Uso da biblioteca
 
-```pascal
+```delphi
 Uses
   Base64Lib;
 ```
 #### Texto >> Base64
 
-```pascal
+```delphi
 var
   lEncode: IEncodeParse;
   lBase64: string;
@@ -28,7 +28,7 @@ end;
 ```
 #### Stream >> Base64
 
-```pascal
+```delphi
 var
   lStream: TStringStream;
   lEncode: IEncodeParse;
@@ -50,7 +50,7 @@ end;
 ```
 #### File >> Base64
 
-```pascal
+```delphi
 var
   lEncode: IEncodeParse;
   lBase64: string;
@@ -67,19 +67,28 @@ begin
   lBase64MD5 := lEncode.MD5;
 end;
 ```
-#### Bitmap >> Base64
 
-```pascal
+#### Imaga >> Base64
+
+```delphi
 var
   lBitmap: TBitmap;
+  lPicture: TPicture;
   lEncode: IEncodeParse;
   lBase64: string;
   lBase64Size: Int64;
   lBase64MD5: string;
 begin
-  lBitmap := TBitmap(Timage.Picture.Graphic); //VCL
+  lPicture:= Timage.Picture; //VCL
   lBitmap := Timage.Bitmap; //FMX 
 
+  // VCL
+  lEncode := TBase64Lib
+    .Build
+      .Encode
+        .Bitmap(lPicture);
+
+  // FMX
   lEncode := TBase64Lib
     .Build
       .Encode
