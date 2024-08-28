@@ -27,14 +27,13 @@ As imagens armazenadas em um objeto TBitmap podem ser exibidas em componentes vi
 #### Estrutura da biblioteca
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/a61abe95-f931-44ca-be7d-10153f17b65b">
-    <img alt="IPGeolocation" height="300" width="800" src="https://github.com/user-attachments/assets/a61abe95-f931-44ca-be7d-10153f17b65b">
+  <a href="https://github.com/user-attachments/assets/13cd20bc-f5d7-40d3-953c-0ae69c6e9894">
+    <img alt="IPGeolocation" height="300" width="800" src="https://github.com/user-attachments/assets/13cd20bc-f5d7-40d3-953c-0ae69c6e9894">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/538a4d75-ff37-473f-8406-1beeaa4b603a">
-    <img alt="IPGeolocation" height="300" width="900" src="https://github.com/user-attachments/assets/538a4d75-ff37-473f-8406-1beeaa4b603a">
+  <a href="https://github.com/user-attachments/assets/182602da-de2e-4fed-b187-83fe298acf3c">
+    <img alt="IPGeolocation" height="300" width="900" src="https://github.com/user-attachments/assets/182602da-de2e-4fed-b187-83fe298acf3c">
   </a>
 </p>
-
