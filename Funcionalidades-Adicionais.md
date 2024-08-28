@@ -29,5 +29,7 @@ Uses
 ```delphi
   TUtilsString.GetSizeFromText('Text').AsText;
 ```
-
+</br>
+</br>
+</br>
 https://github.com/user-attachments/assets/9f11c087-c69e-4493-b49f-263115cc023f
