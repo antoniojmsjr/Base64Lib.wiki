@@ -77,18 +77,15 @@ var
   lBase64Size: Int64;
   lBase64MD5: string;
 begin
-
-  // VCL
   lEncode := TBase64Lib
     .Build
       .Encode
-        .Bitmap(Timage.Picture);
+        .Image(Timage.Picture); // VCL
 
-  // FMX
   lEncode := TBase64Lib
     .Build
       .Encode
-        .Bitmap(Timage.Bitmap);
+        .Image(Timage.Bitmap); // FMX
 
   lBase64 := lEncode.AsString;
   lBase64Size := lEncode.Size;
