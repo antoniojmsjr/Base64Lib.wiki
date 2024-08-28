@@ -81,8 +81,9 @@ begin
 end;
 ```
 
-#### Base64 >> Image(VCL)
+#### Base64 >> Image
 
+#### VCL
 ```delphi
 var
   lDecode: IDecodeParse;
@@ -111,7 +112,7 @@ begin
 end;
 ```
 
-#### Base64 >> Image(FMX)
+#### FMX
 ```delphi
 var
   lDecode: IDecodeParse;
