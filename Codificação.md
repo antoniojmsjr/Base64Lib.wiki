@@ -93,4 +93,4 @@ begin
 end;
 ```
 
-[ :arrow_up: ](https://github.com/antoniojmsjr/Base64Lib/wiki/Encode#uso-da-biblioteca)
+[ :arrow_up: ](https://github.com/antoniojmsjr/Base64Lib/wiki/Codifica%C3%A7%C3%A3o#uso-da-biblioteca)
